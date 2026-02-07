@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smooth Shine Panel</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    background:#07070b;
+    font-family:Arial, sans-serif;
+    color:white;
+}
+
+.container{
+    margin-top:30px;
+    width:340px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+}
+
+/* ===== IMAGE BOX ===== */
+
+.image-box{
+    position:relative;
+    width:320px;
+    height:190px;
+    border-radius:18px;
+    overflow:hidden;
+    background:#111;
+    box-shadow:0 6px 18px rgba(120,0,255,0.25);
+}
+
+.image-box::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-200%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        115deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.18) 45%,
+        rgba(255,255,255,0.35) 50%,
+        rgba(255,255,255,0.18) 55%,
+        rgba(255,255,255,0) 100%
+    );
+    transform:skewX(-20deg);
+    animation:smoothShine 6s ease-in-out infinite;
+}
+
+@keyframes smoothShine{
+    0%{ left:-200%; opacity:0; }
+    40%{ opacity:1; }
+    100%{ left:220%; opacity:0; }
+}
+
+.image-box img{
+    width:100%;
+    height:75%;
+    object-fit:cover;
+}
+
+.caption{
+    height:25%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to top,#0c0016,#140022);
+    font-weight:bold;
+}
+
+/* ===== CONTROL PANEL ===== */
+
+.panel-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+}
+
+.panel-title{
+    width:190px;
+    text-align:center;
+    padding:7px 0;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+    background:linear-gradient(120deg,#d4b46a,#fff0b3);
+    -webkit-background-clip:text;
+    color:transparent;
+    border:1px solid rgba(255,215,120,0.25);
+}
+
+.control-panel{
+    width:320px;
+    border-radius:18px;
+    background:#0d0018;
+    box-shadow:0 6px 20px rgba(120,0,255,0.18);
+    padding:16px;
+}
+
+/* ===== TEXT BOX ===== */
+
+textarea{
+    width:100%;
+    height:90px;
+    resize:none;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:#140022;
+    color:white;
+    padding:10px;
+    outline:none;
+    font-size:14px;
+}
+
+/* ===== BUTTON BERKILAU ===== */
+
+.send-btn{
+    margin-top:12px;
+    width:100%;
+    padding:10px;
+    border-radius:12px;
+    background:#0f0f14;
+    color:white;
+    font-weight:bold;
+    letter-spacing:1px;
+    cursor:pointer;
+    border:2px solid transparent;
+
+    /* garis warna warni */
+    background-image:
+        linear-gradient(#0f0f14,#0f0f14),
+        linear-gradient(120deg,
+            #ff00cc,
+            #7a5cff,
+            #00e5ff,
+            #00ff99,
+            #ffcc00
+            #ff00cc);
+
+    background-origin:border-box;
+    background-clip:padding-box, border-box;
+
+    animation:rainbow 6s linear infinite;
+}
+
+@keyframes rainbow{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:300% 50%; }
+}
+
+.send-btn:hover{
+    transform:scale(1.03);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="image-box">
+        <img src="https://files.catbox.moe/do34k4.jpg">
+        <div class="caption">Massage for Developing</div>
+    </div>
+
+    <div class="panel-wrapper">
+        <div class="panel-title">CONTROL PANEL</div>
+
+        <div class="control-panel">
+            <textarea placeholder="Tulis pesan bebas..."></textarea>
+            <button class="send-btn">KIRIM</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+  </html>
